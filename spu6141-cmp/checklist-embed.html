@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Day Organization Checklist</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  margin: 25px auto;
+  padding: 0 20px;
+  max-width: 1100px;
+  line-height: 1.4;
+}
+
+h1 { text-align: center; }
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.info input {
+  border: none;
+  border-bottom: 1px solid #555;
+  padding: 5px;
+  font: inherit;
+}
+
+h2 {
+  font-size: 18px;
+  background: #e9edf2;
+  padding: 10px;
+  border: 1px solid #777;
+  margin-top: 28px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  table-layout: fixed;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 8px;
+  vertical-align: middle;
+}
+
+th {
+  background: #f1f1f1;
+  text-align: left;
+}
+
+.task { width: 48%; }
+.done { width: 9%; text-align: center; }
+.comments { width: 43%; }
+
+td.task { padding: 10px; }
+
+input[type="checkbox"] {
+  width: 21px;
+  height: 21px;
+  cursor: pointer;
+  accent-color: #287a4b;
+}
+
+.comment-input {
+  width: 100%;
+  min-height: 42px;
+  border: none;
+  outline: none;
+  font: inherit;
+  resize: vertical;
+  background: transparent;
+}
+
+.notes-table td { height: 75px; }
+
+.notes-table textarea {
+  width: 100%;
+  height: 60px;
+  border: none;
+  resize: vertical;
+  font: inherit;
+  outline: none;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+
+
+.footer {
+  font-size: 12px;
+  color: #555;
+  margin-top: 25px;
+}
+
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    font-size: 10px;
+  }
+
+  h1 { font-size: 21px; }
+
+  h2 {
+    font-size: 14px;
+    background: #e9edf2 !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    page-break-after: avoid;
+  }
+
+  .buttons { display: none; }
+
+  table { page-break-inside: auto; }
+
+  tr { page-break-inside: avoid; }
+
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #333;
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+  }
+
+  input[type="checkbox"]:checked::after {
+    content: "✓";
+    display: block;
+    text-align: center;
+    font-size: 14px;
+    line-height: 14px;
+  }
+
+  .comment-input, .notes-table textarea {
+    color: black;
+    overflow: visible;
+  }
+
+  .comment-input {
+    min-height: 30px;
+  }
+
+  .info input {
+    border-bottom: 1px solid #555;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>First Day Organization Checklist</h1>
+
+<div class="info">
+  <label>Teacher:
+    <input type="text" data-save="teacher">
+  </label>
+  <label>School Year:
+    <input type="text" data-save="year">
+  </label>
+</div>
+
+<div class="buttons">
+  <button class="print-btn" onclick="window.print()">Print Checklist</button>
+  <button class="clear-btn" onclick="clearChecklist()">Clear All Entries</button>
+</div>
+
+<div id="checklist"></div>
+
+<h2>Additional Notes / Priorities</h2>
+<table class="notes-table">
+<tr><th style="width:15%">Priority</th><th>Notes / Reminders</th></tr>
+<tr><td>1.</td><td><textarea data-save="priority1"></textarea></td></tr>
+<tr><td>2.</td><td><textarea data-save="priority2"></textarea></td></tr>
+<tr><td>3.</td><td><textarea data-save="priority3"></textarea></td></tr>
+<tr><td>4.</td><td><textarea data-save="priority4"></textarea></td></tr>
+<tr><td>5.</td><td><textarea data-save="priority5"></textarea></td></tr>
+</table>
+
+
+<script>
+const sections = {
+"1. Set Up the Classroom Environment": [
+"Determine your desk and seating arrangement.",
+"Arrange the classroom furniture.",
+"Strategically place your desk so you can see everything.",
+"Organize the classroom library and seating area.",
+"Prominently display the emergency evacuation procedure.",
+"Check classroom technology and other equipment.",
+"Laminate and hang classroom posters and displays.",
+"Decorate your front door entrance.",
+"Post student schedule, calendar, and announcements."
+],
+
+"2. Get a Head Start on Classroom Organization": [
+"Gather and organize classroom materials and supplies.",
+"Organize your files.",
+"Create an emergency substitute folder.",
+"Label textbooks, workbooks, and supplies.",
+"Set up your grade book.",
+"Organize your desk."
+],
+
+"3. Prepare Your Classroom Rules and Routines": [
+"Create a list of class and school norms, and post them.",
+"Determine a few signals to capture students' attention.",
+"Create a routine to start class.",
+"Create a dismissal routine.",
+"Create routines for attendance, lunch, and restroom breaks.",
+"Create a homework policy and post it.",
+"Create a system for students to turn in homework and classwork.",
+"Determine a routine for when students are absent.",
+"Determine student responsibilities and classroom jobs.",
+"Determine student transitions and what students do when work is completed."
+],
+
+"4. Miscellaneous First-Week Prep": [
+"Create a student/parent welcome letter to send home.",
+"Create a classroom website, newsletter, and/or prepare your communication app.",
+"Organize emergency contact forms.",
+"Prepare classroom icebreaker activities.",
+"Make all copies for the entire week.",
+"Have time-filler activities ready to go.",
+"Read through student files to get to know students better.",
+"Gather back-to-school night materials.",
+"Create lessons and activities to fill each day of the week."
+],
+
+"5. Final Day-Before-School Prep": [
+"Pick out your clothes and make your lunch.",
+"Review rules, routines, student names, and school policies.",
+"Make sure you have a dynamic first-day lesson ready.",
+"Set your alarm.",
+"Get a good night's sleep!"
+]
+};
+
+const container = document.getElementById("checklist");
+let counter = 0;
+
+for (const [section, tasks] of Object.entries(sections)) {
+  const heading = document.createElement("h2");
+  heading.textContent = section;
+  container.appendChild(heading);
+
+  const table = document.createElement("table");
+  table.innerHTML = `
+    <tr>
+      <th class="task">Task</th>
+      <th class="done">Done</th>
+      <th class="comments">Comments / Notes</th>
+    </tr>`;
+
+  tasks.forEach(task => {
+    const id = "task" + counter++;
+    const row = document.createElement("tr");
+    const taskCell = document.createElement("td");
+    taskCell.className = "task";
+    taskCell.textContent = task;
+
+    const doneCell = document.createElement("td");
+    doneCell.className = "done";
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.dataset.save = id + "-check";
+    doneCell.appendChild(checkbox);
+
+    const commentCell = document.createElement("td");
+    commentCell.className = "comments";
+    const comment = document.createElement("textarea");
+    comment.className = "comment-input";
+    comment.rows = 2;
+    comment.dataset.save = id + "-comment";
+    commentCell.appendChild(comment);
+
+    row.append(taskCell, doneCell, commentCell);
+    table.appendChild(row);
+  });
+
+  container.appendChild(table);
+}
+
+// Save and restore entries in this browser
+function saveField(field) {
+  localStorage.setItem("teacher-checklist-" + field.dataset.save,
+    field.type === "checkbox" ? field.checked : field.value);
+}
+
+document.querySelectorAll("[data-save]").forEach(field => {
+  const key = "teacher-checklist-" + field.dataset.save;
+  const saved = localStorage.getItem(key);
+
+  if (saved !== null) {
+    if (field.type === "checkbox") {
+      field.checked = saved === "true";
+    } else {
+      field.value = saved;
+    }
+  }
+
+  field.addEventListener("input", () => saveField(field));
+  field.addEventListener("change", () => saveField(field));
+});
+
+function clearChecklist() {
+  if (!confirm("Are you sure you want to clear all checkboxes and comments?")) return;
+
+  document.querySelectorAll("[data-save]").forEach(field => {
+    if (field.type === "checkbox") {
+      field.checked = false;
+    } else {
+      field.value = "";
+    }
+    localStorage.removeItem("teacher-checklist-" + field.dataset.save);
+  });
+}
+</script>
+
+</body>
+</html>

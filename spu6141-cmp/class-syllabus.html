@@ -1,1 +1,71 @@
-<p> Class Syllabus goes here, should it be a pdf?<p>
+<div id="site-nav"></div>
+<script src="nav.js"></script>
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<link rel="stylesheet" href="../styles/style.css" />
+</head>
+<body>
+	<p> Lets take a look at what makes a good syllabus.<p>
+<h2> Charatistics of a Good Syllabus </h2>
+<p> Harvard's Bok Center provides a list of items a good syllabus covers, and adjusting that for a high school setting, we have that a good syllabus includes:</p>
+<ul>
+<li> Course name, teacher name and contact info, meeting time and location, description of the course </li>
+<li> Learning Objects </li>
+<li> Course Schdule, including an outline of when different material will be covered and an outline of assignments </li>
+<li> Grading Policy </li>
+<li> Required Materials, both resources students should bring and those provided by the school </li>
+<li> Best way to contact the teacher and teacher availability for support </li>
+<li> Course expectations </li>
+
+<h2> Example Syllabus </h2>
+
+</ul>
+<div class="syllabus">	
+	<div id="syllabus-0" class="viewer"></div>
+	<div id="syllabus-1" class="viewer"></div>
+	<div id="syllabus-2" class="viewer"></div>
+</div>
+
+<p>	This example syllabus comes from my mentor’s classroom. At the very top of the syllabus, it lists the course name, location, and instructor (some of this information has been censored from the website for privacy). This information both helps identify the document and important information about where and who is teaching the course. </p>
+<p>	Afterwards, the syllabus lists course learning objectives. The first learning objectives are for the college credit, because this course is a part of the college in the high school program. So, the syllabus lists local community college requirements and school specific learning outcomes. These are useful not only to inform the student what they will be learning over the year but can also be used by other institutions and professionals to assess course content and determine if transfer students have required skills. </p>
+<p>	Next, required materials, course pre-requisites, and student behavioral expectations are listed. These all go hand in hand since they are the skills that students are expected to have going into the course. They set the standard for expectations that the teacher can hold students to in grading and during class. The required materials is especially important because everything not list the teacher will have to provide. </p> 
+<p>	Finally, the course schedule and assignments are listed. These help students anticipate what work they’ll have to complete throughout the quarter and when. It also helps students gauge the importances of specific assignments. This syllabus gives the late work policy for each assignment as it discusses grading which will help students who miss class. It tells them exactly what needs to be completed, and by when, due to the absence. </p>
+<p> The rest of the syllabus is information specifically relevant to the college in high school program. While this information is important it is circumstantial and not necessary for the average syllabus. </p>
+
+
+<div class="footer">
+<p>Syllabus design. (n.d.). Bokcenter.Harvard.Edu. Retrieved November 27, 2026, from https://bokcenter.harvard.edu/syllabus-design</p>
+<p>Claude Sonnet 5.5 and GPT-5.6 Luna were used for website design. All text and images were made without AI.</p>
+</div>
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/openseadragon@4.1.0/build/openseadragon/openseadragon.min.js"></script>
+<script>
+	const pages = [
+		"images/example-syllabus-0.png",
+		"images/example-syllabus-1.png",
+		"images/example-syllabus-2.png"
+	];
+
+	pages.forEach((src, i) => {
+		const box = document.getElementById("syllabus-" + i);
+
+		const viewer = OpenSeadragon({
+			id: "syllabus-" + i,
+			prefixUrl: "https://cdn.jsdelivr.net/npm/openseadragon@4.1.0/build/openseadragon/images/",
+			tileSources: { type: "image", url: src }
+		});
+
+		viewer.addHandler("open", () => {
+			const size = viewer.world.getItemAt(0).getContentSize();
+			box.style.aspectRatio = size.x + " / " + size.y;
+			viewer.forceResize();
+			viewer.viewport.goHome(true);
+		});
+	});
+</script>
+</body>
